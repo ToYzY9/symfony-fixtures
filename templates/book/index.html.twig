@@ -5,10 +5,11 @@
 {% block body %}
     <h1>Book index</h1>
 
+    <a href="{{ path('book_new') }}">Create new</a>
+
     <table class="table">
         <thead>
             <tr>
-                <th>Id</th>
                 <th>Title</th>
                 <th>actions</th>
             </tr>
@@ -16,7 +17,6 @@
         <tbody>
         {% for book in books %}
             <tr>
-                <td>{{ book.id }}</td>
                 <td>{{ book.title }}</td>
                 <td>
                     <a href="{{ path('book_show', {'id': book.id}) }}">show</a>
@@ -31,5 +31,5 @@
         </tbody>
     </table>
 
-    <a href="{{ path('book_new') }}">Create new</a>
+
 {% endblock %}

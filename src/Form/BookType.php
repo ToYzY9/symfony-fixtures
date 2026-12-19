@@ -17,8 +17,9 @@ class BookType extends AbstractType
             ->add('title')
             ->add('authors', EntityType::class, [
                 'class' => Author::class,
-                'choice_label' => 'id',
+                'choice_label' => 'name',
                 'multiple' => true,
+                "expanded" => false,
             ])
         ;
     }
