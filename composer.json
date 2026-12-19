@@ -11,8 +11,6 @@
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/doctrine-migrations-bundle": "^4.0",
         "doctrine/orm": "^3.8",
-        "fakerphp/faker": "^1.24",
-        "jzonta/faker-restaurant": "^2.0",
         "symfony/apache-pack": "*",
         "symfony/asset": "7.4.*",
         "symfony/asset-mapper": "7.4.*",
@@ -83,6 +81,8 @@
     },
     "require-dev": {
         "doctrine/doctrine-fixtures-bundle": "^4.3",
+        "fakerphp/faker": "^1.24",
+        "jzonta/faker-restaurant": "^2.0",
         "symfony/maker-bundle": "^1.68"
     }
 }
