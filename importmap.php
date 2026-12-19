@@ -13,7 +13,7 @@
  */
 return [
     'app' => [
-        'path' => './assets/app.js',
+        'path' => './public/assets/app.js',
         'entrypoint' => true,
     ],
 ];
