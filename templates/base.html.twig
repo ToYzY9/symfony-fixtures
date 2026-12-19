@@ -7,6 +7,7 @@
         <link rel="stylesheet" href="https://unpkg.com/simpledotcss/simple.min.css">
 
         {% block javascripts %}
+            {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
 
         {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
