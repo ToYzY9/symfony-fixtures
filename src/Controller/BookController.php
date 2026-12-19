@@ -10,15 +10,26 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Routing\Requirement\Requirement;
 
 #[Route('/book')]
 final class BookController extends AbstractController
 {
+
+    public function __construct(
+        private readonly BookRepository $bookRepository,
+        private readonly EntityManagerInterface $entity_manager
+    ){}
+
+
     #[Route(name: 'book_index', methods: ['GET'])]
-    public function index(BookRepository $bookRepository): Response
+    public function index(): Response
     {
+
+        $books = $this->bookRepository->findAll();
+
         return $this->render('book/index.html.twig', [
-            'books' => $bookRepository->findAll(),
+            'books' => $books,
         ]);
     }
 
@@ -33,7 +44,7 @@ final class BookController extends AbstractController
             $entityManager->persist($book);
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_book_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('book_index', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('book/new.html.twig', [
@@ -42,7 +53,7 @@ final class BookController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'book_show', methods: ['GET'])]
+    #[Route('/{id}', name: 'book_show', methods: ['GET'], requirements:["id" => Requirement::UUID_V7])]
     public function show(Book $book): Response
     {
         return $this->render('book/show.html.twig', [
@@ -50,7 +61,7 @@ final class BookController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'book_edit', methods: ['GET', 'POST'])]
+    #[Route('/{id}/edit', name: 'book_edit', methods: ['GET', 'POST'], requirements:["id" => Requirement::UUID_V7])]
     public function edit(Request $request, Book $book, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(BookType::class, $book);
@@ -59,7 +70,7 @@ final class BookController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
-            return $this->redirectToRoute('app_book_index', [], Response::HTTP_SEE_OTHER);
+            return $this->redirectToRoute('book_index', [], Response::HTTP_SEE_OTHER);
         }
 
         return $this->render('book/edit.html.twig', [
@@ -68,7 +79,7 @@ final class BookController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'book_delete', methods: ['POST'])]
+    #[Route('/{id}', name: 'book_delete', methods: ['POST'], requirements:["id" => Requirement::UUID_V7])]
     public function delete(Request $request, Book $book, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('delete'.$book->getId(), $request->getPayload()->getString('_token'))) {

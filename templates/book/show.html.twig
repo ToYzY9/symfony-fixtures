@@ -15,6 +15,14 @@
                 <th>Title</th>
                 <td>{{ book.title }}</td>
             </tr>
+            <tr>
+                <th>Authors</th>
+                <td>
+                    {% for author in book.authors %}
+                        {{ author.name }}{% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </td>
+            </tr>
         </tbody>
     </table>
 
