@@ -1,3 +1,11 @@
-/* body {
-    background: url("../images/green-algae-in-a-shallow-river-barnimages.jpg") no-repeat center center / cover;
-} */
+body {
+    font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+        Arial, sans-serif;
+    margin: 0;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 100vh;
+    background: url("../images/green-algae-in-a-shallow-river-barnimages.jpg")
+        no-repeat center center / cover;
+}
