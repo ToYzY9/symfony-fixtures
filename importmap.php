@@ -16,4 +16,7 @@ return [
         'path' => './assets/app.js',
         'entrypoint' => true,
     ],
+    'canvas-confetti' => [
+        'version' => '1.9.4',
+    ],
 ];
