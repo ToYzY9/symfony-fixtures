@@ -12,7 +12,7 @@ document.body.addEventListener("click", () => {
 });
 
 import "./styles/app.css";
-// import "./styles/navbar.css";
+import "./styles/navbar.css";
 import "./styles/footer.css";
 
 console.log("This log comes from assets/app.js - welcome to AssetMapper! 🎉");
